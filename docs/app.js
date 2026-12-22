@@ -114,10 +114,10 @@ async function step() {
   for (const t of tracks) anonymize(fctx, expandBox(t.box, EXPAND, W, H));
   if (state.debug) {
     fctx.lineWidth = 2;
-    fctx.font = "13px ui-monospace, monospace";
+    fctx.font = "bold 13px 'Courier New', monospace";
     for (const t of tracks) {
       const [x1, y1, x2, y2] = t.box;
-      fctx.strokeStyle = fctx.fillStyle = t.lost === 0 ? "#3ddc97" : "#ffb347";
+      fctx.strokeStyle = fctx.fillStyle = t.lost === 0 ? "#00cc00" : "#ff8800";
       fctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
       fctx.fillText(String(t.id), x1 + 2, Math.max(y1 - 4, 12));
     }
@@ -129,9 +129,11 @@ async function step() {
   const dt = performance.now() - t0;
   state.ms = state.ms ? 0.9 * state.ms + 0.1 * dt : dt;
   state.faces = tracks.length;
-  $("stats").innerHTML =
-    `<b>${(1000 / state.ms).toFixed(1)}</b> img/s · ${state.ms.toFixed(0)} ms<br>` +
-    `${state.faces} visage(s) · ${state.backend} · ${iw}×${ih}`;
+  $("stats").textContent =
+    `FPS     : ${(1000 / state.ms).toFixed(1)}\n` +
+    `Temps   : ${state.ms.toFixed(0)} ms\n` +
+    `Visages : ${state.faces}\n` +
+    `Moteur  : ${state.backend} ${iw}x${ih}`;
 
   requestAnimationFrame(step);
 }
@@ -156,12 +158,12 @@ function toggleRecord() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     state.recorder = null;
-    $("record").textContent = "Enregistrer";
+    $("record").textContent = "Enregistrer"; $("record").classList.remove("on");
     $("rec-dot").style.display = "none";
   };
   rec.start();
   state.recorder = rec;
-  $("record").textContent = "Arrêter";
+  $("record").textContent = "Arreter"; $("record").classList.add("on");
   $("rec-dot").style.display = "block";
 }
 
@@ -169,7 +171,7 @@ function toggleRecord() {
 
 $("start").onclick = async () => {
   try {
-    $("status").textContent = "Accès à la caméra…";
+    $("status").textContent = "Camera ......... ouverture...";
     await startCamera();
     $("intro").style.display = "none";
     for (const id of ["view", "stats"]) $(id).style.display = "block";
@@ -177,7 +179,7 @@ $("start").onclick = async () => {
     state.running = true;
     requestAnimationFrame(step);
   } catch (e) {
-    $("status").textContent = `Caméra indisponible : ${e.message}`;
+    $("status").textContent = `Camera ......... ERREUR\n> ${e.message}`;
   }
 };
 
@@ -210,15 +212,15 @@ $("size").onchange = (e) => {
 
 (async () => {
   if (!window.isSecureContext || !navigator.mediaDevices) {
-    $("status").textContent = "La caméra nécessite une page en HTTPS.";
+    $("status").textContent = "ERREUR : la camera necessite HTTPS.";
   }
   try {
     await loadModel();
     $("start").disabled = false;
-    $("start").textContent = "Démarrer la caméra";
-    $("status").textContent = `Modèle prêt (${state.backend})`;
+    $("start").textContent = "[ Demarrer la camera ]";
+    $("status").textContent = `Modele ......... OK (${state.backend})`;
   } catch (e) {
-    $("start").textContent = "Erreur";
-    $("status").textContent = e.message;
+    $("start").textContent = "[ Erreur ]";
+    $("status").textContent = `Modele ......... ERREUR\n> ${e.message}`;
   }
 })();
