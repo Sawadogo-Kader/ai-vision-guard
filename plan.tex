@@ -1,0 +1,175 @@
+
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\title{\textbf{AI Vision Guard}\\
+\large Procédure de réalisation du projet}
+\author{Projet de Data Science et Deep Learning}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\chapter{Présentation du projet}
+
+AI Vision Guard est une application mobile de vision par ordinateur
+permettant de détecter et suivre des objets dans une vidéo,
+puis d'anonymiser automatiquement les visages et les plaques
+d'immatriculation.
+
+Les objectifs principaux sont :
+\begin{itemize}
+    \item Détecter les objets dans une vidéo.
+    \item Identifier les visages et les plaques.
+    \item Suivre les objets dans le temps.
+    \item Flouter les informations sensibles.
+    \item Exporter une vidéo anonymisée.
+\end{itemize}
+
+\chapter{Architecture générale}
+
+Le pipeline global est composé des modules suivants :
+
+\begin{enumerate}
+    \item Acquisition vidéo.
+    \item Prétraitement avec OpenCV.
+    \item Détection par réseaux CNN.
+    \item Fusion des prédictions.
+    \item Suivi avec ByteTrack.
+    \item Anonymisation et exportation.
+\end{enumerate}
+
+\chapter{Collecte et préparation des données}
+
+Les datasets envisagés sont :
+\begin{itemize}
+    \item WIDER FACE pour les visages.
+    \item CCPD pour les plaques d'immatriculation.
+    \item COCO pour les objets généraux.
+    \item BDD100K pour les scènes routières.
+\end{itemize}
+
+Les données seront nettoyées, annotées, normalisées et
+divisées en ensembles d'entraînement, de validation et de test.
+La séparation sera réalisée par séquence vidéo afin de limiter
+les fuites de données.
+
+\chapter{Développement des modèles}
+
+\section{Détecteurs spécialisés}
+
+Deux détecteurs seront développés :
+\begin{itemize}
+    \item Un détecteur de visages.
+    \item Un détecteur de plaques d'immatriculation.
+\end{itemize}
+
+\section{Ensemble de modèles CNN}
+
+Trois modèles indépendants de détection générale seront entraînés.
+Une architecture Faster R-CNN avec ResNet50-FPN pourra servir
+de point de départ.
+
+\section{Fusion des prédictions}
+
+La méthode Weighted Boxes Fusion (WBF) sera utilisée pour
+combiner les prédictions correspondant aux mêmes objets.
+
+L'Intersection over Union (IoU) permettra de mesurer le
+recouvrement entre les boîtes englobantes.
+
+\chapter{Suivi des objets}
+
+ByteTrack sera intégré afin d'attribuer un identifiant unique
+aux objets et de conserver leur identité entre les images.
+
+\chapter{Anonymisation}
+
+Pour chaque image vidéo :
+\begin{enumerate}
+    \item Détecter les visages et les plaques.
+    \item Récupérer les coordonnées des régions sensibles.
+    \item Étendre légèrement les régions détectées.
+    \item Appliquer un flou gaussien ou une pixellisation.
+    \item Vérifier la couverture des zones sensibles.
+\end{enumerate}
+
+En cas d'incertitude, une stratégie conservatrice de masquage
+sera privilégiée.
+
+\chapter{Application mobile}
+
+L'application sera développée avec Flutter.
+
+Les fonctionnalités prévues sont :
+\begin{itemize}
+    \item Capture vidéo.
+    \item Importation de vidéos.
+    \item Prévisualisation.
+    \item Anonymisation automatique.
+    \item Exportation de la vidéo.
+\end{itemize}
+
+Les modèles pourront être déployés avec ONNX Runtime ou LiteRT.
+
+\chapter{Évaluation}
+
+Les métriques utilisées seront :
+\begin{itemize}
+    \item Precision, Recall et mAP pour la détection.
+    \item IDF1, HOTA et MOTA pour le suivi.
+    \item Taux de masquage des zones sensibles.
+    \item FPS et latence.
+    \item Consommation mémoire et énergétique.
+\end{itemize}
+
+\chapter{Planning prévisionnel}
+
+\begin{center}
+\begin{tabular}{p{3cm}p{9cm}}
+\toprule
+\textbf{Période} & \textbf{Activité} \\
+\midrule
+Semaines 1--2 & Collecte et préparation des données \\
+Semaines 3--4 & Détecteurs de visages et de plaques \\
+Semaines 5--6 & Entraînement de l'ensemble CNN \\
+Semaine 7 & Fusion WBF et incertitude \\
+Semaine 8 & Suivi des objets \\
+Semaine 9 & Anonymisation vidéo \\
+Semaines 10--11 & Développement Flutter \\
+Semaines 12--13 & Intégration mobile \\
+Semaine 14 & Optimisation \\
+Semaine 15 & Tests et évaluation \\
+Semaine 16 & Documentation et démonstration \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\chapter{Conclusion}
+
+AI Vision Guard vise à proposer une solution mobile de détection,
+de suivi et d'anonymisation vidéo. Le projet combine Deep Learning,
+vision par ordinateur, traitement vidéo et développement mobile.
+
+La validation finale devra notamment vérifier que les visages et
+les plaques sont masqués de manière robuste, y compris dans les
+situations difficiles.
+
+\end{document}

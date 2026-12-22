@@ -1,0 +1,31 @@
+# Données et modèles lourds : jamais sur GitHub
+data/
+checkpoints/
+checkpoints_light/
+*.pt
+*.zip
+
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Vidéos de test
+*.mp4
+*.MOV
+*.mov
+
+# Fichiers temporaires LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.save
+
+# Ancien test sur 300 images (remplacé par *_1024px)
+reports/eval_epoch_11.json
+reports/pr_epoch_11.png

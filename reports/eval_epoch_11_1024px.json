@@ -1,0 +1,65 @@
+{
+  "checkpoint": "checkpoints/epoch_11.pt",
+  "epoch": 11,
+  "size": 1024,
+  "images": 3226,
+  "faces": 39112,
+  "AP50": 0.7335508597881507,
+  "fps": 8.274795144032163,
+  "thresholds": {
+    "0.3": {
+      "precision": 0.5932903853166404,
+      "recall": 0.7487727551646554,
+      "recall_by_size": {
+        "petits (< 16 px)": {
+          "faces": 15266,
+          "recall": 0.517620856805974
+        },
+        "moyens (16-64 px)": {
+          "faces": 18737,
+          "recall": 0.8781021508245717
+        },
+        "grands (> 64 px)": {
+          "faces": 5109,
+          "recall": 0.9651595224114308
+        }
+      }
+    },
+    "0.5": {
+      "precision": 0.7394481609843905,
+      "recall": 0.7036970750664757,
+      "recall_by_size": {
+        "petits (< 16 px)": {
+          "faces": 15266,
+          "recall": 0.43567404690161143
+        },
+        "moyens (16-64 px)": {
+          "faces": 18737,
+          "recall": 0.853284944227998
+        },
+        "grands (> 64 px)": {
+          "faces": 5109,
+          "recall": 0.9559600704638873
+        }
+      }
+    },
+    "0.7": {
+      "precision": 0.8454746136865342,
+      "recall": 0.6462978114133769,
+      "recall_by_size": {
+        "petits (< 16 px)": {
+          "faces": 15266,
+          "recall": 0.33407572383073497
+        },
+        "moyens (16-64 px)": {
+          "faces": 18737,
+          "recall": 0.8186475956663286
+        },
+        "grands (> 64 px)": {
+          "faces": 5109,
+          "recall": 0.9471520845566647
+        }
+      }
+    }
+  }
+}
