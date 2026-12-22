@@ -2,7 +2,7 @@
 
 Détection et anonymisation automatique des visages dans les vidéos, du PC jusqu'au téléphone.
 
-**Démo en direct (caméra du téléphone) :** `https://<utilisateur>.github.io/<dépôt>/`
+**Démo en direct (caméra du téléphone) :** https://sawadogo-kader.github.io/ai-vision-guard/
 Tout est calculé dans le navigateur : aucune image ne quitte le téléphone.
 
 ## Pipeline
